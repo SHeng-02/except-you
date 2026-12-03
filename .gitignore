@@ -1,0 +1,7 @@
+# not part of this game
+except-you-game/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.swp

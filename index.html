@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ANYBODY CAN FIND LOVE (except you)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- pixelation filters used for the VHS / pixel-font look -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="px" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood x="3" y="3" height="2" width="2"/>
+      <feComposite width="8" height="8"/>
+      <feTile result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+      <feMorphology operator="dilate" radius="4"/>
+    </filter>
+    <filter id="px4" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood x="2" y="2" height="1" width="1"/>
+      <feComposite width="4" height="4"/>
+      <feTile result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+      <feMorphology operator="dilate" radius="2"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="viewport">
+  <div id="tv">
+    <div id="stage" class="theme-paper">
+      <div id="screen"></div>
+
+      <!-- CRT / VHS effects -->
+      <div id="fx-vignette"></div>
+      <div id="fx-scan"></div>
+      <canvas id="fx-grain" width="360" height="640"></canvas>
+      <div id="fx-flicker"></div>
+
+      <!-- VCR on-screen display -->
+      <div id="osd">
+        <div class="row"><span id="osd-l">PLAY &#9654;</span><span id="osd-r">SP 0:00:00</span></div>
+        <div class="row r2"><span id="osd-s"></span><span><button id="osd-snd" type="button">&#9834; ON</button><button id="osd-menu" type="button">MENU</button></span></div>
+      </div>
+
+      <div id="overlay"></div>
+      <div id="toast"></div>
+      <div id="transition"><canvas width="120" height="214"></canvas><div class="ns"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/core.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/ending.js"></script>
+<script>LG.boot();</script>
+</body>
+</html>
